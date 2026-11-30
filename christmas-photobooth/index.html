@@ -83,8 +83,8 @@ footer{color:#d9b8a0}
       <li>type who it's <b>to</b> and who it's <b>from</b>, then turn the camera on</li>
       <li>pick <b>Classic</b> (4 poses, one tall strip) or <b>Quick-fire</b> (6 poses, Last Christmas lyrics)</li>
       <li>hit start and follow the prompts: a big 3-2-1, flash, then your photo pops up as a polaroid</li>
-      <li>watch your strip sway (the live version moves), then press <b>seal &amp; send</b></li>
-      <li>the strip slides into the envelope, the flap closes and a wax seal lands. then text it, email it or share it</li>
+      <li>your finished strip fills the screen and sways (the live version moves). nothing else, just the strip</li>
+      <li>press <b>seal &amp; send</b> and the envelope appears: the strip slides in, the flap closes and a wax seal lands. then text it, email it or share it</li>
     </ol>
     <div class="acts left" style="margin-top:14px"><a class="btn" href="https://esush11.github.io/christmas-photobooth/" target="_blank" rel="noopener">open the photo booth ↗</a></div>
   </section>
@@ -104,7 +104,7 @@ PHONE: on a tall screen take 3:4 portrait photos so the preview matches the resu
 
 STRIP: 4 photos = one tall strip (2x2 on phones), 6 photos = a grid. Header with a tartan band and gold title, a caption under each photo, footer with a bow, to: and from: names, the month and year, baubles and a wax seal. A &quot;live strip&quot; where each photo moves, recorded to mp4 (or webm).
 
-END: the strip rises in and sways, and the live version plays on its own. A seal &amp; send button slides the strip into a red envelope with a to:/from: label, closes the flap, drops a gold wax seal, a postmark and a tartan stamp, with soft sounds. Then buttons: send (the phone share sheet with the strip or live strip), email, text, save strip, save live strip, make another. Everything fits on one screen with no scrolling. Nothing is uploaded.
+END: the strip rises in, as big as the screen allows, and sways, with no envelope showing; the live version plays on its own. Only when seal &amp; send is pressed does a red envelope fade in, and the strip slides into it with a to:/from: label, closes the flap, drops a gold wax seal, a postmark and a tartan stamp, with soft sounds. Then buttons: send (the phone share sheet with the strip or live strip), email, text, save strip, save live strip, make another. Everything fits on one screen with no scrolling. Nothing is uploaded.
 
 BUGS I RAN INTO (handle these from the start):
 - the camera preview looked zoomed in but the photo came out wider -&gt; on phones use 3:4 portrait photos and show the preview uncropped so it matches
@@ -113,14 +113,15 @@ BUGS I RAN INTO (handle these from the start):
 - the filter turned everything green -&gt; mute the colour, warm the highlights, and keep only a faint cool tint in the shadows
 - snow covered my face -&gt; fade snow and lights to nothing in the middle of the frame
 - the camera button did nothing from a local file -&gt; the camera needs https, so host it on GitHub Pages, and fall back if a worker can&#x27;t start
-- the envelope looked squished next to the strip -&gt; size it from the strip: about twice as wide, tall enough to hold it</pre>
+- the envelope looked squished next to the strip -&gt; size it from the strip: about twice as wide, tall enough to hold it
+- the strip looked too small with the envelope always there -&gt; show only a big strip at the end and bring the envelope in on seal &amp; send</pre>
     <p class="sub" style="margin-top:14px">have fun making yours :) tag me if you post it.</p>
   </section>
 
   <section class="card" id="bugs">
     <div class="sec-title"><span class="n">✎</span><h3>bugs i ran into</h3></div>
     <p class="sub">if yours does something weird, it's probably one of these. paste the fix back into the chat.</p>
-    <ul class="bugs"><li><b>the preview looked zoomed in, the photo came out wider</b><span>fix: on phones take 3:4 portrait photos and show the preview uncropped, so what you see is what you get</span></li><li><b>one photo came out black on iPhone</b><span>fix: keep the last good camera frame and use it if a new one isn&#x27;t ready</span></li><li><b>the page crashed on my phone</b><span>fix: smaller canvases on phones, cap at 30 fps, cap the pixel ratio at 2, stop copying the canvas onto itself every frame, and record the live strip smaller</span></li><li><b>the filter turned everything green</b><span>fix: mute the colour, warm the highlights, and keep only a faint cool tint in the shadows (a film look, not a green wash)</span></li><li><b>snow covered my face</b><span>fix: fade snow and lights to nothing in the middle of the frame</span></li><li><b>the camera button did nothing from a saved file</b><span>fix: the camera needs https, so host it on GitHub Pages, and fall back if the worker can&#x27;t start</span></li><li><b>the envelope looked squished next to the strip</b><span>fix: size it from the strip, about twice as wide and tall enough to hold it</span></li></ul>
+    <ul class="bugs"><li><b>the preview looked zoomed in, the photo came out wider</b><span>fix: on phones take 3:4 portrait photos and show the preview uncropped, so what you see is what you get</span></li><li><b>one photo came out black on iPhone</b><span>fix: keep the last good camera frame and use it if a new one isn&#x27;t ready</span></li><li><b>the page crashed on my phone</b><span>fix: smaller canvases on phones, cap at 30 fps, cap the pixel ratio at 2, stop copying the canvas onto itself every frame, and record the live strip smaller</span></li><li><b>the filter turned everything green</b><span>fix: mute the colour, warm the highlights, and keep only a faint cool tint in the shadows (a film look, not a green wash)</span></li><li><b>snow covered my face</b><span>fix: fade snow and lights to nothing in the middle of the frame</span></li><li><b>the camera button did nothing from a saved file</b><span>fix: the camera needs https, so host it on GitHub Pages, and fall back if the worker can&#x27;t start</span></li><li><b>the strip looked too small at the end</b><span>fix: show just the strip, as big as the screen allows, and only bring in the envelope when seal &amp; send is pressed</span></li><li><b>the envelope looked squished next to the strip</b><span>fix: size it from the strip, about twice as wide and tall enough to hold it</span></li></ul>
   </section>
 
   <footer>made by <a href="https://www.instagram.com/imeleshi/" target="_blank" rel="noopener">@imeleshi</a> with Claude · <a href="../">more little things in the pond</a></footer>
