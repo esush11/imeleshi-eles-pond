@@ -65,6 +65,8 @@ footer{text-align:center;margin-top:28px;color:#8fb5a2;font-size:13px}
 .tap{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1;font-size:12px;color:#9cc2ae;opacity:.8;pointer-events:none;transition:opacity 1.5s}
 @media(max-width:600px){.pad h2{font-size:30px}.thumb{height:100px}}
 @media(prefers-reduced-motion:reduce){.tap{display:none}}
+.t-booth{background:repeating-linear-gradient(90deg,#cf2f3a 0 6px,#1d5238 6px 12px)}
+.t-booth span{background:#6a1120;color:#f1d98a;font:400 28px/1 "Italianno",cursive;padding:10px 18px;border:1px solid rgba(241,217,138,.6);transform:rotate(-3deg);text-align:center}
 </style>
 </head>
 <body>
@@ -77,6 +79,14 @@ footer{text-align:center;margin-top:28px;color:#8fb5a2;font-size:13px}
   </header>
 
   <section class="grid" aria-label="Projects">
+<article class="pad">
+  <div class="thumb"><div class="t t-booth"><span>Merry<br>Christmas</span></div><span class="num">no. 06</span></div>
+  <h2>christmas photo booth</h2>
+  <p>a last christmas photo booth: 3-2-1 countdown, polaroid pops, a moving strip that slides into an envelope you can text or email.</p>
+  <div class="tags"><span>phone</span><span>laptop</span><span>camera</span></div>
+  <div class="acts"><a class="btn main" href="christmas-photobooth/">try it + prompt</a></div>
+</article>
+
     <article class="pad">
       <div class="thumb"><div class="t t-xmas"><pre aria-hidden="true"><i>*</i>
 /<em>o</em>\\
@@ -178,6 +188,40 @@ function drawPad(p,t){
   }
   ctx.restore();
 }
+
+// water refraction overlay: rings bend the pond like real ripples
+const wc=document.createElement('canvas');wc.setAttribute('aria-hidden','true');
+{const z=getComputedStyle(cv);wc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;z-index:'+(z.zIndex==='auto'?0:z.zIndex)}
+cv.after(wc);
+let gl=null,U={},wOn=false;
+try{gl=wc.getContext('webgl',{alpha:false,antialias:false})}catch(e){gl=null}
+if(gl){try{
+  const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+  const FS='precision mediump float;uniform sampler2D T;uniform vec2 R;uniform vec4 P[12];varying vec2 v;'+
+  'void main(){vec2 p=vec2(v.x,1.-v.y)*R;vec2 disp=vec2(0.);float sh=0.,hi=0.;'+
+  'for(int i=0;i<12;i++){vec4 r=P[i];if(r.w<=0.)continue;float age=r.z;vec2 d=p-r.xy;float dist=length(d);vec2 dir=d/max(dist,1.);'+
+  'float front=age*110.+3.;float x=dist-front;float W=14.+front*.16;float e0=(x+W*.5)/(W*.55);float env=exp(-e0*e0)*smoothstep(0.,8.,dist);'+
+  'float lam=44.+front*.1;float k=6.2831853/lam;float A=r.w*exp(-age*1.2)/(1.+front*.01);'+
+  'float g=cos(x*k)*A*env;float h=sin(x*k)*A*env;disp+=dir*g*5.;sh+=dot(dir,vec2(-.55,-.83))*g;hi+=max(0.,h);}'+
+  'vec2 q=clamp((p-disp)/R,0.,1.);vec3 c=texture2D(T,vec2(q.x,1.-q.y)).rgb;c+=vec3(.86,1.,.94)*(sh*.13+hi*.03);gl_FragColor=vec4(max(c,0.),1.);}';
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 'link';gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  U={R:gl.getUniformLocation(pr,'R'),P:gl.getUniformLocation(pr,'P'),buf:new Float32Array(48)};
+}catch(e){console.warn('water shader off',e);gl=null}}
+function present(){
+  if(gl){
+    if(!rings.length){if(wOn){wc.style.visibility='hidden';wOn=false}return}
+    if(wc.width!==cv.width||wc.height!==cv.height){wc.width=cv.width;wc.height=cv.height}
+    gl.viewport(0,0,wc.width,wc.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cv);
+    const B=U.buf;B.fill(0);rings.slice(-12).forEach((r,k)=>{B[k*4]=r.x;B[k*4+1]=r.y;B[k*4+2]=r.age;B[k*4+3]=1});
+    gl.uniform2f(U.R,W,H);gl.uniform4fv(U.P,B);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(!wOn){wc.style.visibility='visible';wOn=true}return;
+  }
+  ctx.lineWidth=1.4;
+  for(const r of rings){const R=r.age*110,a=Math.max(0,.5*(1-r.age/3.6));ctx.strokeStyle='rgba(220,255,235,'+a+')';ctx.beginPath();ctx.arc(r.x,r.y,R,0,TAU);ctx.stroke()}
+}
 let last=performance.now();
 function frame(now){
   const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
@@ -203,16 +247,12 @@ function frame(now){
   }
   for(const k of koi)drawKoi(k,t);
   for(const p of pads)drawPad(p,t);
-  for(const r of rings){
-    r.age+=dt;const R=r.age*130;
-    for(let i=0;i<3;i++){const rr=R-i*18;if(rr<=0)continue;const a=Math.max(0,0.5*(1-r.age/2.2))*(1-i*0.25);
-      ctx.strokeStyle=`rgba(220,255,235,${a})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(r.x,r.y,rr,rr*0.92,0,0,TAU);ctx.stroke();
-      ctx.strokeStyle=`rgba(0,20,15,${a*0.5})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(r.x,r.y+2,rr,rr*0.92,0,0.2,Math.PI-0.2);ctx.stroke();}
-  }
-  rings=rings.filter(r=>r.age<2.2);
+  for(const r of rings)r.age+=dt;
+  rings=rings.filter(r=>r.age<3.6);
   ctx.fillStyle='rgba(255,236,170,0.55)';
   for(const p of pollen){const x=p.x+Math.sin(t*0.3+p.ph)*12,y=p.y+Math.cos(t*0.25+p.ph)*8;ctx.globalAlpha=0.3+0.4*Math.sin(t+p.ph)**2;ctx.beginPath();ctx.arc(x,y,p.r,0,TAU);ctx.fill();}
   ctx.globalAlpha=1;
+  present();
   requestAnimationFrame(frame);
 }
 addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;rings.push({x:e.clientX,y:e.clientY,age:0});document.getElementById('tap').style.opacity=0;});
