@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>merry christmas photo booth</title>
+<meta name="description" content="A Last Christmas photo booth: countdown, polaroid pops, a moving strip that gets sealed in an envelope you can text or email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Gaegu:wght@400;700&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,70px) 20px 60px;position:relative;z-index:1}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;text-decoration:none;margin-bottom:10px}
+.hero{text-align:center;margin-bottom:34px}
+.hero p{max-width:540px;margin:0 auto 24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.card{border-radius:20px;padding:22px 22px 18px;margin-top:20px}
+.card h3{margin:0 0 10px}
+#copy{min-height:44px;padding:0 18px}
+pre{margin:0;max-height:440px;overflow:auto;white-space:pre-wrap;word-break:break-word;border-radius:12px;padding:16px;font:13px/1.6 ui-monospace,monospace}
+footer{text-align:center;font-size:12px;margin-top:30px}
+footer a{color:inherit}
+.btn:focus-visible,.back:focus-visible,#copy:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:44px 0 4px;text-align:center}
+.sec-title{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+.sec-title .n{font:600 14px ui-monospace,monospace;opacity:.6}
+.sec-title h3{margin:0}
+.sub{margin:0 0 14px;font-size:14px;opacity:.9}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pill{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid rgba(246,233,208,.4)}
+.acts.left{justify-content:flex-start;margin:4px 0 16px}
+.bugs{margin:0;padding-left:0;list-style:none}
+.bugs li{padding:10px 0;border-top:1px solid rgba(246,233,208,.2);font-size:14px}
+.bugs b{display:block;margin-bottom:2px}
+.bugs span{opacity:.88}
+.steps{margin:0;padding-left:20px;font-size:14px}
+.steps li{margin:6px 0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sway{animation:none!important}}
+body{background:radial-gradient(80% 60% at 50% 0%,#8a1a2d,#4a0b16 70%) fixed;color:#f6e9d0;font:16px/1.6 "Gaegu",cursive}
+.back{color:#f1d98a;font-family:"Josefin Sans",sans-serif}
+h1{font:400 clamp(60px,13vw,110px)/1 "Italianno",cursive;margin:0 0 10px;background:linear-gradient(180deg,#fbe9ae,#e0b84f 55%,#b98a2f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(40,0,8,.55))}
+.hero p{color:#f6e9d0;font-size:19px}
+.btn{background:#fbf6ec;color:#22201f;font:italic 700 17px Georgia,serif;border:2px solid #22201f;box-shadow:3px 3px 0 #cf2f3a}
+.btn:hover{background:#fff}
+.btn.alt{background:transparent;color:#f1d98a;border:2px solid rgba(241,217,138,.6);box-shadow:none}
+.card{background:rgba(40,4,12,.55);border:1px solid rgba(241,217,138,.28)}
+.card h3{font:400 38px/1.05 "Italianno",cursive;color:#f1d98a}
+.kicker,.pill,.sub,.steps,.bugs,.back,footer{font-family:"Josefin Sans",sans-serif}
+pre#prompt{background:#2a0509;color:#f6e9d0;border:1px solid rgba(241,217,138,.25)}
+footer{color:#d9b8a0}
+.mini{position:relative;width:190px;margin:6px auto 26px;transform:rotate(-2deg)}
+.sway{animation:sw 6s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-7px)}}
+.strip{background:#6a1120;border:1px solid rgba(241,217,138,.5);border-radius:3px;padding:0 10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.strip .band{height:16px;margin:0 -10px 8px;background:repeating-linear-gradient(90deg,rgba(207,47,58,.9) 0 6px,rgba(29,82,56,.95) 6px 12px),#1d5238}
+.strip .ttl{font:400 34px/1 "Italianno",cursive;color:#f1d98a;text-align:center;margin-bottom:6px}
+.strip i{display:block;height:50px;margin:6px 0;border:2px solid #2a0509;background:linear-gradient(135deg,#a98a78,#5c4a3e)}
+.strip i:nth-child(odd){background:linear-gradient(135deg,#8c7a6c,#4a3d33)}
+.strip .ft{font:700 15px "Gaegu",cursive;text-align:center;color:#f6e9d0;margin-top:6px}
+.seal{position:absolute;right:-12px;bottom:-12px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d77a,#b98a2f);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← back to the pond</a>
+  <section class="hero">
+    <div class="mini sway" aria-hidden="true"><div class="strip"><div class="band"></div><div class="ttl">Merry Christmas</div><i></i><i></i><i></i><i></i><div class="ft">to: you · from: me</div></div><span class="seal"></span></div>
+    <h1>merry christmas photo booth</h1>
+    <p>A Last Christmas photo booth in a 90s Christmas-movie look. Strike the poses, beat the countdown, then watch your strip slide into an envelope you can text or email.</p>
+    <div class="acts"><a class="btn" href="https://esush11.github.io/christmas-photobooth/" target="_blank" rel="noopener">open the photo booth →</a><a class="btn alt" href="https://www.instagram.com/imeleshi/" target="_blank" rel="noopener">follow on instagram ↗</a></div>
+  </section>
+
+  <p class="kicker">two ways to try it</p>
+
+  <section class="card">
+    <div class="sec-title"><span class="n">01</span><h3>play with it now</h3></div>
+    <p class="sub">it's live and works on your phone or laptop. it asks for your camera; nothing is uploaded.</p>
+    <ol class="steps">
+      <li>type who it's <b>to</b> and who it's <b>from</b>, then turn the camera on</li>
+      <li>pick <b>Classic</b> (4 poses, one tall strip) or <b>Quick-fire</b> (6 poses, Last Christmas lyrics)</li>
+      <li>hit start and follow the prompts: a big 3-2-1, flash, then your photo pops up as a polaroid</li>
+      <li>watch your strip sway (the live version moves), then press <b>seal &amp; send</b></li>
+      <li>the strip slides into the envelope, the flap closes and a wax seal lands. then text it, email it or share it</li>
+    </ol>
+    <div class="acts left" style="margin-top:14px"><a class="btn" href="https://esush11.github.io/christmas-photobooth/" target="_blank" rel="noopener">open the photo booth ↗</a></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title"><span class="n">02</span><h3>build your own photo booth</h3></div>
+    <p class="sub">copy my prompt into Claude or ChatGPT and ask it to build you a single HTML file. the camera needs https, so put the file on GitHub Pages (free). i wrote down the <a href="#bugs" style="color:inherit">bugs i ran into</a> (they're baked into the prompt too), so you can skip some of the trial and error.</p>
+    <div class="meta"><span class="pill">⏱ takes a few hours</span><span class="pill">single HTML file</span><span class="pill">phone + laptop · camera</span></div>
+    <div class="acts left"><button class="btn" id="copy">copy prompt</button><a class="btn alt" href="https://esush11.github.io/christmas-photobooth/" target="_blank" rel="noopener">see mine first</a></div>
+    <pre id="prompt">Build a single standalone index.html (worker inlined) called &quot;Merry Christmas&quot;: a holiday photo booth that runs in the browser and on a phone, hosted on GitHub Pages (the camera needs https).
+
+LOOK: a 90s Christmas-movie feel, not cartoonish. Burgundy glitter background, red-and-green tartan ribbon bands, gold script titles (Italianno), handwritten prompts (Gaegu), Fraunces italic for buttons and the countdown, small caps in Josefin Sans, a gold wax seal, baubles, gold glints, a candy-stripe scrap. Camera filter like a faded film photo: muted colour, warm cream highlights, slightly lifted blacks, soft glow, grain, a light warm vignette, soft bokeh lights. Snow and mistletoe on the stage, but never over the face.
+
+FLOW: start screen with to: and from: name fields and a turn-on-camera button. Two sets: Classic (4 poses) and Quick-fire with Last Christmas lyrics (6 poses). For each pose show the prompt, then a big pop-in 3-2-1 countdown with a pulse ring, a flash and a shutter sound, then the photo pops up as a tilted white polaroid with its lyric caption and flies into a thumbnail tray.
+
+PHONE: on a tall screen take 3:4 portrait photos so the preview matches the result, request a sharp front camera, keep the last good camera frame so a photo is never black, and keep canvases small so the page doesn&#x27;t crash.
+
+STRIP: 4 photos = one tall strip (2x2 on phones), 6 photos = a grid. Header with a tartan band and gold title, a caption under each photo, footer with a bow, to: and from: names, the month and year, baubles and a wax seal. A &quot;live strip&quot; where each photo moves, recorded to mp4 (or webm).
+
+END: the strip rises in and sways, and the live version plays on its own. A seal &amp; send button slides the strip into a red envelope with a to:/from: label, closes the flap, drops a gold wax seal, a postmark and a tartan stamp, with soft sounds. Then buttons: send (the phone share sheet with the strip or live strip), email, text, save strip, save live strip, make another. Everything fits on one screen with no scrolling. Nothing is uploaded.
+
+BUGS I RAN INTO (handle these from the start):
+- the camera preview looked zoomed in but the photo came out wider -&gt; on phones use 3:4 portrait photos and show the preview uncropped so it matches
+- one photo came out black on iPhone -&gt; keep the last good camera frame and use that if a frame isn&#x27;t ready
+- the page crashed on my phone -&gt; smaller canvases on phones, cap at 30 fps, cap the pixel ratio at 2, don&#x27;t copy the canvas onto itself every frame, record the live strip at a smaller size
+- the filter turned everything green -&gt; mute the colour, warm the highlights, and keep only a faint cool tint in the shadows
+- snow covered my face -&gt; fade snow and lights to nothing in the middle of the frame
+- the camera button did nothing from a local file -&gt; the camera needs https, so host it on GitHub Pages, and fall back if a worker can&#x27;t start
+- the envelope looked squished next to the strip -&gt; size it from the strip: about twice as wide, tall enough to hold it</pre>
+    <p class="sub" style="margin-top:14px">have fun making yours :) tag me if you post it.</p>
+  </section>
+
+  <section class="card" id="bugs">
+    <div class="sec-title"><span class="n">✎</span><h3>bugs i ran into</h3></div>
+    <p class="sub">if yours does something weird, it's probably one of these. paste the fix back into the chat.</p>
+    <ul class="bugs"><li><b>the preview looked zoomed in, the photo came out wider</b><span>fix: on phones take 3:4 portrait photos and show the preview uncropped, so what you see is what you get</span></li><li><b>one photo came out black on iPhone</b><span>fix: keep the last good camera frame and use it if a new one isn&#x27;t ready</span></li><li><b>the page crashed on my phone</b><span>fix: smaller canvases on phones, cap at 30 fps, cap the pixel ratio at 2, stop copying the canvas onto itself every frame, and record the live strip smaller</span></li><li><b>the filter turned everything green</b><span>fix: mute the colour, warm the highlights, and keep only a faint cool tint in the shadows (a film look, not a green wash)</span></li><li><b>snow covered my face</b><span>fix: fade snow and lights to nothing in the middle of the frame</span></li><li><b>the camera button did nothing from a saved file</b><span>fix: the camera needs https, so host it on GitHub Pages, and fall back if the worker can&#x27;t start</span></li><li><b>the envelope looked squished next to the strip</b><span>fix: size it from the strip, about twice as wide and tall enough to hold it</span></li></ul>
+  </section>
+
+  <footer>made by <a href="https://www.instagram.com/imeleshi/" target="_blank" rel="noopener">@imeleshi</a> with Claude · <a href="../">more little things in the pond</a></footer>
+</main>
+<script>
+{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{
+  const t=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='copied ✓';}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='selected — press ⌘C';}
+  setTimeout(()=>b.textContent='copy prompt',2200);
+});
+}
+</script>
+</body>
+</html>
